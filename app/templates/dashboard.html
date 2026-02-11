@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Debugging Competition</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h2 { color: #333; margin-bottom: 20px; }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .label { font-weight: 600; color: #555; }
+        .value { color: #333; }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .btn:hover { background: #c82333; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🐛 Debugging Competition</h1>
+        <a href="{{ url_for('main.logout') }}" class="btn">Logout</a>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <h2>Welcome, {{ user.register_number }}!</h2>
+            <div class="info-row">
+                <span class="label">Register Number:</span>
+                <span class="value">{{ user.register_number }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Email:</span>
+                <span class="value">{{ user.email }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Session Token:</span>
+                <span class="value">{{ user.session_token[:20] }}...</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Has Attempted:</span>
+                <span class="value">{{ 'Yes' if user.has_attempted else 'No' }}</span>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Competition Area</h2>
+            {% if active_event %}
+                <p><strong>Active Event:</strong> {{ active_event.name }}</p>
+                <p><strong>Duration:</strong> {{ active_event.duration_minutes }} minutes</p>
+                <a href="{{ url_for('main.start_quiz') }}" class="btn" style="background: #28a745;">Start Quiz</a>
+            {% else %}
+                <p>No active competition available at the moment.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
