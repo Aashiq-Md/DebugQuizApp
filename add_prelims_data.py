@@ -1,5 +1,5 @@
 """
-Add Python Debugging Prelims 2024 Event with 30 Questions and 50 Users
+Add Python Debugging Prelims 2026 Event with 30 Questions and 50 Users
 Run: python add_prelims_data.py
 """
 
@@ -9,7 +9,7 @@ from app.models import User, Event, Question
 app = create_app()
 
 # Event data
-EVENT_NAME = "Python Debugging Prelims 2024"
+EVENT_NAME = "Python Debugging Prelims 2026"
 EVENT_DURATION = 30
 
 # Questions data - What will be the output/error?
@@ -48,7 +48,7 @@ QUESTIONS = [
 
 with app.app_context():
     print("\n" + "="*60)
-    print("PYTHON DEBUGGING PRELIMS 2024 - DATA SETUP")
+    print("PYTHON DEBUGGING PRELIMS 2026 - DATA SETUP")
     print("="*60)
     
     # Create event
